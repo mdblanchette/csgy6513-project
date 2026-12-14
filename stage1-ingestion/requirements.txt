@@ -1,0 +1,4 @@
+# Matches NYU Dataproc (Spark 3.5.3). Only needed for running on a laptop.
+pyspark==3.5.3
+pyarrow
+pandas<3

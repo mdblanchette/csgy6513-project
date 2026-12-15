@@ -9,7 +9,7 @@ on NYU's Dataproc cluster.
 | Stage | Folder | What it does |
 |---|---|---|
 | 1. Data ingestion | [`stage1-ingestion/`](stage1-ingestion/) | Downloads and cleans FEMA, NOAA and USAspending data, then builds the county-disaster panel |
-| 2 | coming soon | |
+| 2. Spark MLlib modeling | [`stage2/`](stage2/) | Models county grants, federal declarations and household eligibility, and builds a Top 20 county funding scorecard |
 | 3 | coming soon | |
 
 ## Stage 1 at a glance
@@ -22,3 +22,17 @@ on NYU's Dataproc cluster.
 
 [`stage1-ingestion/README.md`](stage1-ingestion/README.md) explains how to run it.
 [`stage1-ingestion/HANDOFF.md`](stage1-ingestion/HANDOFF.md) describes the output tables.
+
+## Stage 2 at a glance
+
+- The county grant analysis covers 4,112 declared county-disaster cases. The 100-tree random forest reached
+  a held-out R² of 0.2936 on `log1p(grants_usd)`.
+- The federal declaration classifier reached a held-out ROC-AUC of 0.9043 on positive-damage county-storm cases.
+- The household eligibility model used 26.3 million FEMA registrations and reached a held-out ROC-AUC of
+  0.7538 with FEMA-verified loss among its inputs.
+
+Stage 3 uses the scored county-disaster cases, the Top 20 county scorecard ranked by average residual, and the
+household approval summary by income.
+
+Dataproc run commands are in the [Stage 2 README](stage2/README.md). Model metrics and Stage 3 output schemas
+are in the [Stage 2 handoff](stage2/STAGE2_HANDOFF.md).

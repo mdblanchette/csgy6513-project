@@ -1,0 +1,7 @@
+hazard,cases,days_to_declaration,days_to_first_aid,days_to_half_aid
+hurricane,1646,8.0,152.0,281.0
+flood,1857,57.0,155.0,285.0
+severe_storm,2835,53.0,145.0,247.0
+winter,981,46.0,134.0,203.5
+tornado,149,22.0,135.0,241.0
+wildfire,117,13.0,190.0,363.0

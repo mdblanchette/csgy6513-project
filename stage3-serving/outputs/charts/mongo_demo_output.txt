@@ -1,0 +1,35 @@
+Read 4,112 scored cases in 1,854 counties; top-20 file: found
+county_scored: 4,112 documents (0.14 s with indexes)
+top20_scorecard: 20 documents
+county_profiles: 1,854 counties; 1,852 with a map shape
+  2 county codes have no shape in the county file (often renamed counties, e.g. Connecticut's 2022 planning regions): ['60020', '66010']
+
+=== Demo queries ===
+
+Louisiana parishes, most under-funded first (compound index on state_fips, county_fips)  (1.8 ms)
+  St. Bernard (Parish)           cases   3   gap $   -402.0M   actual/expected 0.10
+  St. John the Baptist (Parish)  cases   4   gap $   -309.8M   actual/expected 0.33
+  St. James (Parish)             cases   5   gap $   -302.3M   actual/expected 0.17
+  Plaquemines (Parish)           cases   4   gap $   -267.5M   actual/expected 0.23
+  St. Charles (Parish)           cases   5   gap $   -253.0M   actual/expected 0.30
+  plan: FETCH -> IXSCAN
+
+Which county contains New Orleans (-90.07, 29.95)? (2dsphere index)  (1.0 ms)
+  {'_id': '22071', 'state': 'LA', 'county_name': 'Orleans (Parish)', 'n_cases': 5}
+
+Grants per dollar of damage, by hazard (aggregation pipeline)  (67.0 ms)
+  tornado        cases   134   grants per damage dollar 0.09
+  wildfire       cases    44   grants per damage dollar 0.09
+  hurricane      cases  1050   grants per damage dollar 0.21
+  flood          cases  1083   grants per damage dollar 0.44
+  severe_storm   cases  1537   grants per damage dollar 0.49
+  winter         cases   264   grants per damage dollar 0.60
+
+Five largest single-case funding gaps (index on funding_gap_usd)  (2.2 ms)
+  D4611-22087      St. Bernard (Parish)           2021  hurricane     gap $-382.3M
+  D4673-12021      Collier (County)               2022  hurricane     gap $-361.5M
+  D4611-22063      Livingston (Parish)            2021  hurricane     gap $-328.6M
+  D4332-48321      Matagorda (County)             2017  hurricane     gap $-298.0M
+  D4611-22095      St. John the Baptist (Parish)  2021  hurricane     gap $-291.8M
+
+Done. Browse it with MongoDB Compass at mongodb://localhost:27017

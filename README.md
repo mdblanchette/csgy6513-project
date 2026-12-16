@@ -36,3 +36,18 @@ household approval summary by income.
 
 Dataproc run commands are in the [Stage 2 README](stage2/README.md). Model metrics and Stage 3 output schemas
 are in the [Stage 2 handoff](stage2/STAGE2_HANDOFF.md).
+
+## Stage 3 at a glance
+
+- MongoDB serves three collections: 1,854 county profiles (each with its disasters and map outline embedded),
+  4,112 scored county-disaster cases and the Top 20 scorecard. Indexed queries return in 1.0–2.2 ms, including a
+  2dsphere lookup of which county contains a given point.
+- $48.7bn of recorded storm damage (21% of $236.6bn in the 50 states and DC) came from storms with no federal
+  major disaster declaration.
+- The typical county disaster above $1bn received about 6¢ in federal grants per dollar of recorded damage,
+  against $2.55 for disasters under $1M.
+- 63% of hurricane public assistance was obligated within 24 months, against 77–81% for floods and storms.
+- Output: presentation and report charts, an interactive county map, and `facts.json` with every number behind
+  the charts.
+
+[`stage3-serving/README.md`](stage3-serving/README.md) explains how to run it.

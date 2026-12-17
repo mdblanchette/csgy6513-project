@@ -4,19 +4,23 @@ A team project for NYU CS-GY 6513. For each U.S. county hit by a disaster from 2
 money that came afterwards with the storm damage that was recorded there. The data is processed with Apache Spark
 on NYU's Dataproc cluster.
 
+Read the [final report](Final_Report.pdf) or the [presentation slides](presentation.pdf).
+
+**Team:** Michael Blanchette (Stage 1), William Ng (Stage 2), Leo Ho (Stage 3)
+
 ## Stages
 
 | Stage | Folder | What it does |
 |---|---|---|
 | 1. Data ingestion | [`stage1-ingestion/`](stage1-ingestion/) | Downloads and cleans FEMA, NOAA and USAspending data, then builds the county-disaster panel |
 | 2. Spark MLlib modeling | [`stage2/`](stage2/) | Models county grants, federal declarations and household eligibility, and builds a Top 20 county funding scorecard |
-| 3 | coming soon | |
+| 3. Serving and analysis | [`stage3-serving/`](stage3-serving/) | Loads the Stage 2 results into MongoDB, runs the funding analyses, and draws the charts and interactive county map |
 
 ## Stage 1 at a glance
 
 - 128.6 GB of federal data (about 120 million records) from FEMA, NOAA Storm Events and USAspending.
-- The heaviest step reads 117 GB of USAspending CSV (92.5M transactions) in 26 minutes and keeps the 2.5M that
-  are disaster aid.
+- The heaviest step converts 117 GB of USAspending CSV (92.5M transactions) to Parquet. It took 26 minutes on the
+  default 2 cores and 5.4 minutes on 46. A second step keeps the 2.5M transactions that are disaster aid.
 - Output: a panel of 83,757 county-level cases, covering both declared disasters and storms that got no federal
   declaration, each with its storm damage and four kinds of federal aid.
 
@@ -46,7 +50,8 @@ are in the [Stage 2 handoff](stage2/STAGE2_HANDOFF.md).
   major disaster declaration.
 - The typical county disaster above $1bn received about 6¢ in federal grants per dollar of recorded damage,
   against $2.55 for disasters under $1M.
-- 63% of hurricane public assistance was obligated within 24 months, against 77–81% for floods and storms.
+- 63% of hurricane public assistance was obligated within 24 months, against 77–81% for floods and storms (50
+  states and DC). With Puerto Rico and the U.S. Virgin Islands included, the hurricane figure is 32%.
 - Output: presentation and report charts, an interactive county map, and `facts.json` with every number behind
   the charts.
 

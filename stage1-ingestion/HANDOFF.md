@@ -38,8 +38,8 @@ We went with the full addition. **Retire the 830 GB figure**; these are the meas
 
 Suggested wording for slides and report: "The pipeline processes 128.6 GB of federal data, about 120 million
 records. Its heaviest step reads 117 GB of USAspending CSV (92.5M transactions) in 26 minutes on NYU Dataproc and
-keeps the 2.5M that are disaster aid." Add the executor count from the Spark History Server (Executors tab of
-application_1788279331828_8997) once checked.
+keeps the 2.5M that are disaster aid." That run used the default 2 cores; the same step took 7.4 minutes on 16
+cores, 6.2 on 32 and 5.4 on 46 (`scripts/benchmark_usaspending.sh`).
 
 ## Rules that apply to every table
 
@@ -273,9 +273,8 @@ COVID-19 relief is left out: $2.22 trillion in grants and $1.20 trillion in loan
   many events record $0. Use them to compare counties and disasters with each other, not as true dollar losses.
   `fema_verified_loss_usd` is a second measure, but covers only registered households' homes and belongings.
 
-## Coming next
+## Possible next steps
 
-- Benchmark slide for the 117 GB step. It could likely run faster: each USAspending CSV is read by a single task,
-  so 98 files means at most 98 tasks at once.
-- Inflation-adjusted dollars, if the team wants them.
-- Code on GitHub.
+- Split the large USAspending CSVs before reading them. Each file is read by a single task, so 98 files means at
+  most 98 tasks at once, and the 117 GB step gains little past 16 cores.
+- Inflation-adjusted dollars. Every amount is still nominal.
